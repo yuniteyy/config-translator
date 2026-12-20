@@ -61,7 +61,13 @@ def show_docs():
     """Show how to access the documentation (stage 5)."""
     print("\nЭтап 5. Документация проекта — README.md")
     print("В README описаны грамматика, команды и примеры.")
-    print("Открыть документацию: notepad README.md")
+    if sys.platform == "darwin":
+        command = "open -a TextEdit README.md"
+    elif sys.platform == "win32":
+        command = "notepad README.md"
+    else:
+        command = "cat README.md"
+    print(f"Открыть документацию: {command}")
     print("Справка по исходной CLI:")
     try:
         translate_file(["--help"])
@@ -183,8 +189,10 @@ def main(argv=None):
             return show_example(name)
         if name == "help":
             print(MENU)
-            print("run test | run all | run custom | run network")
-            print("run -i FILE — обычный перевод файла в YAML")
+            command = "run" if sys.platform == "win32" else "bash run.sh"
+            for name in ("test", "all", "custom", "network"):
+                print(f"{command} {name}")
+            print(f"{command} -i FILE — обычный перевод файла в YAML")
             return 0
     return translate_file(args)
 

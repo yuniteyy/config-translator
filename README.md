@@ -6,16 +6,33 @@
 
 ## Установка и запуск
 
-Python 3.9 или новее. Из корня проекта:
+Python 3.9 или новее. На Windows из корня проекта:
 
 ```cmd
-python -m pip install -r requirements.txt
-python -m src.main --input examples/network.cfg
-python -m unittest discover -v
+run.bat install
+run.bat -i examples/network.cfg
+run.bat test
 ```
 
-Windows: `run.bat -i examples/network.cfg`.
-Linux: `./run.sh -i examples/network.cfg`.
+На macOS/Linux открой Терминал в корне проекта. Один раз выполни:
+
+```sh
+python3 --version
+bash run.sh install
+```
+
+Установка создаёт локальное окружение `.venv-mac/` и устанавливает
+зависимости из `requirements.txt` в него. Системный Python не меняется.
+Окружение не нужно активировать и не нужно коммитить. Далее:
+
+```sh
+bash run.sh test
+bash run.sh all
+bash run.sh -i examples/network.cfg
+```
+
+Команда `bash run.sh` без аргументов открывает привычное меню.
+Установка требует интернет; дальнейшие демонстрации работают офлайн.
 
 ## Быстрая демонстрация на защите (Windows)
 
@@ -43,7 +60,8 @@ Linux: `./run.sh -i examples/network.cfg`.
 Обычная команда `run -i examples/network.cfg` по-прежнему выводит
 только YAML. Для установки зависимостей при необходимости — `run install`.
 Батник выбирает `py` (как на Windows пользователя), иначе `python`.
-В Linux те же короткие команды доступны через `./run.sh`.
+На macOS/Linux используй `bash run.sh` вместо `run` перед любым
+ключом из таблицы, например `bash run.sh parser`, `bash run.sh test`.
 Исторические ветки не менялись: меню добавлено в итоговую версию.
 
 Ключ `-i` / `--input` задаёт путь к входному файлу UTF-8.
@@ -87,7 +105,8 @@ Linux: `./run.sh -i examples/network.cfg`.
 { sensor: { interval: |interval|; }; samples: [[12, 14], [15, 16]]; }
 ```
 
-Каждый пример запускается через `python -m src.main -i ПУТЬ`.
+Каждый пример запускается через `run.bat -i ПУТЬ` на Windows
+или `bash run.sh -i ПУТЬ` на macOS/Linux.
 
 ## Модули
 

@@ -57,6 +57,13 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(status, 0)
         self.assertIn("'users': 10", output)
 
+    def test_docs_on_mac(self):
+        """The help points to the macOS text editor, not Notepad."""
+        with patch("src.demo.sys.platform", "darwin"):
+            status, output = self.capture(["docs"])
+        self.assertEqual(status, 0)
+        self.assertIn("open -a TextEdit README.md", output)
+
     def test_test_shortcut(self):
         with patch("src.demo.subprocess.run") as runner:
             runner.return_value.returncode = 1
