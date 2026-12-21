@@ -14,6 +14,7 @@ class ConfigTests(unittest.TestCase):
     """Exercise all language constructs."""
 
     def test_values(self):
+        """Exercise valid language constructs."""
         cases = {
             "0": 0, "0012": 12, "[]": [], "{}": {},
             "[1, [2], {a: 3;}]": [1, [2], {"a": 3}],
@@ -27,7 +28,22 @@ class ConfigTests(unittest.TestCase):
             with self.subTest(source=source):
                 self.assertEqual(compile_config(source), expected)
 
+    def test_indented_comments(self):
+        """Ignore nested comments without consuming keys named C."""
+        cases = {
+            "{\n C comment\n a: 2;\n}": {"a": 2},
+            "[1,\n C comment\n 2]": [1, 2],
+            "{\r\n C note\r\n C : 1;\r\n}": {"C": 1},
+            "{\n Cat: 3;\n C: 1;\n}": {"Cat": 3, "C": 1},
+            "C one\nC two\n2": 2,
+            "C\n1": 1,
+        }
+        for source, expected in cases.items():
+            with self.subTest(source=source):
+                self.assertEqual(compile_config(source), expected)
+
     def test_syntax_errors(self):
+        """Reject invalid syntax."""
         for source in ("", "-1", "1.2", "[1 2]", "{a: 1}",
                        "{_a: 1;}", "=begin unfinished", "|a", "[1,]"):
             with self.subTest(source=source):
@@ -35,6 +51,7 @@ class ConfigTests(unittest.TestCase):
                     compile_config(source)
 
     def test_semantic_errors(self):
+        """Reject invalid names and duplicate definitions."""
         for source in ("|missing|", "1 -> a 2 -> a |a|",
                        "{a: 1; a: 2;}", "|a| -> a |a|"):
             with self.subTest(source=source):
@@ -42,6 +59,7 @@ class ConfigTests(unittest.TestCase):
                     compile_config(source)
 
     def test_examples(self):
+        """Compare CLI YAML output with evaluated examples."""
         for path in sorted(Path("examples").glob("*.cfg")):
             with self.subTest(path=path):
                 result = subprocess.run(
@@ -52,6 +70,7 @@ class ConfigTests(unittest.TestCase):
                 self.assertEqual(yaml.safe_load(result.stdout), expected)
 
     def test_missing_file(self):
+        """Report missing input without emitting YAML."""
         result = subprocess.run(
             [sys.executable, "-m", "src.main", "-i", "missing.cfg"],
             capture_output=True, text=True,

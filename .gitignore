@@ -3,3 +3,9 @@ __pycache__/
 .venv/
 
 .venv-mac/
+
+.DS_Store
+.idea/
+.vscode/
+.pytest_cache/
+*.zip

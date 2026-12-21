@@ -12,10 +12,12 @@ pair: NAME ":" value ";"
 reference: "|" NAME "|"
 NAME: /[a-zA-Z][_a-zA-Z0-9]*/
 NUMBER: /\d+/
-COMMENT: /(?m:^[ \t]*C(?:[ \t][^\n]*)?(?=\r?$))/
+COMMENT.2: /(?m:^[ \t]*C(?![ \t]*:)(?:[ \t]+[^\r\n]*)?(?=\r?$))/
 BLOCK: /(?s:=begin\b.*?=end\b)/
-%import common.WS
-%ignore WS
+%import common.WS_INLINE
+%import common.NEWLINE
+%ignore WS_INLINE
+%ignore NEWLINE
 %ignore COMMENT
 %ignore BLOCK
 """

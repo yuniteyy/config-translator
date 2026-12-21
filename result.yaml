@@ -1,0 +1,6 @@
+server:
+  port: 8080
+  retries: 3
+ports:
+- 80
+- 8080

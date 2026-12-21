@@ -15,6 +15,7 @@ class Evaluator(Transformer):
     """Evaluate declarations in source order."""
 
     def __init__(self):
+        """Start with an empty symbol table."""
         super().__init__()
         self.constants = {}
 
